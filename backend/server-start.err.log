@@ -1,0 +1,1 @@
+$ nodemon --exec bun run src/server.ts

@@ -33,3 +33,10 @@ backend/uploads/
 
 # package manager - doar daca folosesti Bun, nu npm
 package-lock.json
+
+# local archives / exports
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz

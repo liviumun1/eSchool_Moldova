@@ -1,37 +1,35 @@
-# dependencies (bun install)
-node_modules
+# dependencies
+node_modules/
+**/node_modules/
 
-# output
-out
-dist
-*.tgz
-
-# code coverage
-coverage
-*.lcov
+# build output
+dist/
+dist-ssr/
+build/
+out/
 
 # logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+logs/
+*.log
+*.err.log
+*.out.log
+report.*.json
 
-# uploaded files
-backend/uploads
-
-# dotenv environment variable files
+# env / secrets
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env.*
+!.env.example
+
+# uploads
+backend/uploads/
+!backend/uploads/.gitkeep
 
 # caches
+.cache/
+.vite/
+.bun/
 .eslintcache
-.cache
 *.tsbuildinfo
 
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
-.DS_Store
+# package manager - doar daca folosesti Bun, nu npm
+package-lock.json

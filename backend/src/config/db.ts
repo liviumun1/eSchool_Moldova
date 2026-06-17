@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// connect our db
+
 export const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URL as string);
@@ -10,3 +10,4 @@ export const connectDB = async () => {
     process.exit(1);
   }
 };
+

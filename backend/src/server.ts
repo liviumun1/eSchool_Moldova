@@ -20,6 +20,7 @@ import classRouter from "./routes/class.ts";
 import dashboardRouter from "./routes/dashboard.ts";
 import examRouter from "./routes/exam.ts";
 import logsRouter from "./routes/activitieslog.ts";
+import onlineLessonRouter from "./routes/onlineLesson.ts";
 import studyMaterialRouter from "./routes/studyMaterial.ts";
 import subjectRouter from "./routes/subject.ts";
 import submissionRouter from "./routes/submission.ts";
@@ -75,6 +76,7 @@ const registerRoutes = (server: Application) => {
   server.use("/api/class-assignments", classAssignmentRouter);
   server.use("/api/dashboard", dashboardRouter);
   server.use("/api/exams", examRouter);
+  server.use("/api/online-lessons", onlineLessonRouter);
   server.use("/api/study-materials", studyMaterialRouter);
   server.use("/api/subjects", subjectRouter);
   server.use("/api/submissions", submissionRouter);

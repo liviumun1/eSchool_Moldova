@@ -31,6 +31,7 @@ export function NavMain({
     items?: {
       title: string;
       url: string;
+      icon?: LucideIcon;
       isActive: boolean;
     }[];
   }[];
@@ -67,6 +68,7 @@ export function NavMain({
                       >
                         {/* here is where the issue was, <a> tag was used causing that reload change to react-router link */}
                         <Link to={subItem.url}>
+                          {subItem.icon && <subItem.icon />}
                           <span>{subItem.title}</span>
                         </Link>
                       </SidebarMenuSubButton>

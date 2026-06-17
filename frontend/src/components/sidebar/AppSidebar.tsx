@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   type LucideIcon,
   LogOut,
+  Video,
 } from "lucide-react";
 
 import { NavMain } from "@/components/sidebar/nav-main";
@@ -43,6 +44,7 @@ export interface NavItem {
   items?: {
     title: string;
     url: string;
+    icon?: LucideIcon;
     roles?: UserRole[];
   }[];
 }
@@ -107,6 +109,7 @@ const navigationData = {
       roles: ["teacher", "student", "admin", "parent"],
       items: [
         { title: "Assignments", url: "/lms/assignments" },
+        { title: "Online Lessons", url: "/lms/online-lessons", icon: Video },
         { title: "Catalog", url: "/lms/catalog" },
         {
           title: "Exams",

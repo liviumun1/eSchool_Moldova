@@ -204,6 +204,10 @@ export interface lessonSession {
   startTime: string;
   endTime: string;
   status: "scheduled" | "completed" | "cancelled";
+  meetingProvider?: "google-meet" | "custom";
+  meetingUrl?: string;
+  meetingCode?: string;
+  meetingGeneratedAt?: Date | string;
 }
 
 export interface attendanceResponse {

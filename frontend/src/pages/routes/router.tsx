@@ -13,6 +13,7 @@ import Exam from "../lms/Exam";
 import Assignments from "../lms/Assignments";
 import Catalog from "../lms/Catalog";
 import StudyMaterials from "../lms/StudyMaterials";
+import OnlineLessons from "../lms/OnlineLessons";
 
 export const router = createBrowserRouter([
   {
@@ -96,6 +97,10 @@ export const router = createBrowserRouter([
           {
             path: "lms/materials",
             element: <StudyMaterials />,
+          },
+          {
+            path: "lms/online-lessons",
+            element: <OnlineLessons />,
           },
           {
             path: "lms/exams/:id",

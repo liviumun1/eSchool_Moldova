@@ -23,6 +23,10 @@ type LessonPeriod = {
   endTime: string;
 };
 
+type MaterializeOptions = {
+  futureDays?: number;
+};
+
 const getDateOnly = (value: string | Date) => {
   const date = new Date(value);
   date.setHours(0, 0, 0, 0);
@@ -47,7 +51,10 @@ const isInDateRange = (date: Date, ranges: DateRange[] = []) =>
     return date >= start && date <= end;
   });
 
-export const materializePastLessonSessions = async (classId: string) => {
+export const materializePastLessonSessions = async (
+  classId: string,
+  options: MaterializeOptions = {}
+) => {
   const classObjectId = new Types.ObjectId(classId);
   const timetable = await Timetable.findOne({ class: classId })
     .populate("academicYear", "fromYear toYear holidays")
@@ -59,7 +66,10 @@ export const materializePastLessonSessions = async (classId: string) => {
   const today = getDateOnly(new Date());
   const startDate = getDateOnly(academicYear.fromYear);
   const yearEndDate = getDateOnly(academicYear.toYear);
-  const endDate = today < yearEndDate ? today : yearEndDate;
+  const futureDays = Math.max(options.futureDays || 0, 0);
+  const futureBaseDate = today < startDate ? startDate : today;
+  const requestedEndDate = addDays(futureBaseDate, futureDays);
+  const endDate = requestedEndDate < yearEndDate ? requestedEndDate : yearEndDate;
 
   if (startDate > endDate) return;
 

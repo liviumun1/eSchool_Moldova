@@ -10,43 +10,37 @@ const Login = () => {
   }
 
   return (
-    <div className="relative min-h-svh w-full flex items-center justify-center">
-
-      {/* Background image */}
+    <div className="relative flex min-h-svh w-full items-center justify-center overflow-hidden bg-background text-foreground">
       <img
         src="https://images.unsplash.com/photo-1610962381137-50ef93055125"
-        className="absolute inset-0 h-full w-full object-cover opacity-25"
+        className="absolute inset-0 h-full w-full object-cover opacity-10 dark:opacity-5"
+        alt=""
       />
 
-      {/* dark overlay for contrast */}
-      <div className="absolute inset-0 bg-black/20" />
+      <div className="absolute inset-0 bg-background/85" />
+      <div className="absolute inset-x-0 top-0 h-48 bg-primary/10 blur-3xl" />
 
-      {/* content */}
-      <div className="relative z-10 w-full flex flex-col items-center justify-center px-6">
-
-        {/* Logo section */}
+      <div className="relative z-10 flex w-full flex-col items-center justify-center px-6 py-10">
         <Link
           to="/"
-          className="flex flex-col items-center gap-3 mb-10 text-center"
+          className="mb-10 flex flex-col items-center gap-3 text-center"
         >
-          <div className="bg-green-700 text-white flex size-20 items-center justify-center rounded-2xl shadow-lg">
-            <img src="/school.svg" className="w-10 h-10" alt="School icon" />
+          <div className="flex size-20 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
+            <img src="/school.svg" className="h-10 w-10" alt="School icon" />
           </div>
 
-          <h1 className="text-4xl font-bold text-white drop-shadow">
+          <h1 className="text-4xl font-bold text-foreground">
             eSchool Moldova
           </h1>
 
-          <p className="text-white/80 text-sm">
-            Platformă educațională digitală
+          <p className="text-sm text-muted-foreground">
+            Platforma educationala digitala
           </p>
         </Link>
 
-        {/* Form */}
-        <div className="w-full max-w-md bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-2xl">
+        <div className="w-full max-w-md rounded-lg border bg-card p-8 text-card-foreground shadow-xl">
           <UniversalUserForm type="login" />
         </div>
-
       </div>
     </div>
   );

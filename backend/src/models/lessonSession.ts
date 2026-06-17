@@ -10,6 +10,10 @@ export interface ILessonSession extends Document {
   startTime: string;
   endTime: string;
   status: "scheduled" | "completed" | "cancelled";
+  meetingProvider?: "google-meet" | "custom";
+  meetingUrl?: string;
+  meetingCode?: string;
+  meetingGeneratedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -54,6 +58,21 @@ const lessonSessionSchema = new Schema<ILessonSession>(
       type: String,
       enum: ["scheduled", "completed", "cancelled"],
       default: "scheduled",
+    },
+    meetingProvider: {
+      type: String,
+      enum: ["google-meet", "custom"],
+    },
+    meetingUrl: {
+      type: String,
+      trim: true,
+    },
+    meetingCode: {
+      type: String,
+      trim: true,
+    },
+    meetingGeneratedAt: {
+      type: Date,
     },
   },
   { timestamps: true }
